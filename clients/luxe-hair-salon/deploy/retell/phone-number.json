@@ -1,0 +1,11 @@
+{
+  "phone_number": "+15612095463",
+  "inbound_agents": [
+    {
+      "weight": 1,
+      "agent_id": "agent_7dd2e9e07fd10fc34d66dd5efb",
+      "agent_version": 9
+    }
+  ],
+  "changed": "2026-11-19 v8 -> v9"
+}
