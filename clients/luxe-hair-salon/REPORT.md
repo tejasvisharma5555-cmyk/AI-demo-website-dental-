@@ -8,6 +8,20 @@ Built 2026-11-06 with: research-voice-platform (change check) → research-busin
 build-receptionist (library skills: booking, cancel-reschedule, FAQ, lead capture,
 after-hours) → validate-receptionist.
 
+## Update 2026-11-19 — version 9: reschedule fix
+Call `call_c90a91e89cf96f1b3ba7fca77db` (v8): the booking worked, but the reschedule failed with
+"couldn't find a booking".
+- **Cause:** find_booking searched 2026-11-19 → **2026-02-19**. The model got "three months from now"
+  wrong, so the window was empty.
+- **Fix:** the window end is pinned to 2027-12-31T23:59:59 (**update before then**), and the start is
+  today at midnight.
+- **Same-call changes:** the book tools now save `last_booking_uid` / `last_booking_start`, so a
+  same-call reschedule or cancel uses it directly with no email lookup.
+- **Phone numbers:** never invent digits. Fewer than 10 digits → ask once for the full number. The
+  call had turned "494949" into +1 494 949 4949.
+
+**Not tested** (owner request).
+
 ## Update 2026-11-12 — version 8: no thinking aloud, right day
 Based on call `call_dd41dc0e99c7b1dac2345c55bb2` (v7). The salon-owner caller booked a men's
 haircut fine, but then:
